@@ -2,9 +2,9 @@
 
 ## Project Overview
 
-This project is an end-to-end test automation framework for the SauceDemo web application, built using Playwright and TypeScript.
+This project is an end-to-end (E2E) test automation framework for the SauceDemo web application, developed using **Playwright and TypeScript**.
 
-It covers UI automation, API testing, reusable Page Object Model (POM), custom fixtures, and automated execution through GitHub Actions.
+It supports UI automation, REST API testing, reusable Page Object Model (POM), custom fixtures, data-driven testing, and automated test execution through GitHub Actions.
 
 ## Technologies Used
 
@@ -13,6 +13,7 @@ It covers UI automation, API testing, reusable Page Object Model (POM), custom f
 - Node.js
 - Page Object Model (POM)
 - Playwright API Testing
+- Custom Fixtures
 - dotenv
 - JSON Test Data
 - Git and GitHub
@@ -33,45 +34,65 @@ SauceDemo_E2E_TS/
 ├── .env.example
 ├── .gitignore
 ├── package.json
+├── package-lock.json
 ├── playwright.config.ts
 └── tsconfig.json
 ```
 
 ## Features
 
+### UI Automation
+
 - Login and negative login testing
 - Product and inventory validation
-- Cart and checkout workflows
-- Page Object Model
-- Custom Playwright fixtures
+- Shopping cart validation
+- End-to-end checkout workflow
+- Page Object Model (POM)
+- Reusable custom fixtures
+- Data-driven testing
 - Environment-based configuration
-- JSON-based test data
-- REST API testing (GET, POST, PUT, PATCH, DELETE)
-- API query parameter testing
-- HTML test reporting
-- GitHub Actions CI pipeline
+- Test hooks and test tagging
+
+### API Automation
+
+- GET – Retrieve objects
+- POST – Create objects
+- PUT – Update objects
+- PATCH – Partially update objects
+- DELETE – Delete objects
+- Query parameter testing
+- API response validation
+
+### Reporting and CI/CD
+
+- Playwright HTML reporting
+- Screenshot capture on test failure
+- Trace recording on first retry
+- Video recording on test failure
+- GitHub Actions integration
+- Automated test execution on push and pull requests
 
 ## Installation
 
-Clone the repository:
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/arjunnath12/SauceDemo_E2E_TS.git
 ```
 
-Navigate to the project:
+### 2. Navigate to the project directory
 
 ```bash
 cd SauceDemo_E2E_TS
 ```
 
-Install dependencies:
+### 3. Install dependencies
 
 ```bash
-npm install
+npm ci
 ```
 
-Install Playwright Chromium:
+### 4. Install Playwright Chromium
 
 ```bash
 npx playwright install chromium
@@ -81,7 +102,7 @@ npx playwright install chromium
 
 Create a `.env` file in the project root using `.env.example` as a reference.
 
-Configure:
+Configure the following environment variables:
 
 ```env
 BASE_URL=https://www.saucedemo.com
@@ -90,29 +111,41 @@ SAUCE_PASSWORD=your_password
 API_BASE_URL=https://api.restful-api.dev
 ```
 
-Never commit your actual `.env` file.
+**Note:** Never commit your actual `.env` file or sensitive credentials to GitHub.
 
-## Execute Tests
+## Test Execution
 
-Run all tests:
+### Run all tests
 
 ```bash
 npx playwright test
 ```
 
-Run UI tests:
+### Run UI tests
 
 ```bash
-npx playwright test tests
+npx playwright test --grep-invert "@api"
 ```
 
-Run API tests:
+### Run API tests
 
 ```bash
-npx playwright test tests/api
+npx playwright test --grep "@api"
 ```
 
-Run tests in headed mode:
+### Run smoke tests
+
+```bash
+npx playwright test --grep "@smoke"
+```
+
+### Run regression tests
+
+```bash
+npx playwright test --grep "@regression"
+```
+
+### Run tests in headed mode
 
 ```bash
 npx playwright test --headed
@@ -126,12 +159,21 @@ Generate and view the Playwright HTML report:
 npx playwright show-report
 ```
 
-## CI/CD
+## CI/CD Integration – GitHub Actions
 
-GitHub Actions automatically executes Playwright tests on configured push and pull request events.
+GitHub Actions is integrated with this framework to support continuous integration and automated test execution.
 
-The workflow installs dependencies, installs Chromium, runs the tests, and uploads the HTML report as an artifact.
+The configured workflow:
+
+- Triggers on push and pull request events.
+- Checks out the source code.
+- Sets up Node.js.
+- Installs project dependencies.
+- Installs Playwright Chromium.
+- Executes the automation test suite.
+- Uploads the Playwright HTML report as a workflow artifact.
 
 ## Author
 
-Arjun Nath
+**Arjun Nath**
+
