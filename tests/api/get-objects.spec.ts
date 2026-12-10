@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 
 const API_BASE_URL = process.env.API_BASE_URL!;
 
-test('GET - Retrieve one object by ID', async ({ request }) => {
+test('GET - Retrieve one object by ID @api ', async ({ request }) => {
 
     // Object ID
     const objectId = 7;
@@ -31,7 +31,7 @@ test('GET - Retrieve one object by ID', async ({ request }) => {
 });
 
 
-test('GET - Retrieve object with invalid ID', async ({ request }) => {
+test('GET - Retrieve object with invalid ID @api ', async ({ request }) => {
 
     const invalidId = 'invalid-object-id';
 

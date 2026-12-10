@@ -1,83 +1,105 @@
 
 import { test, expect } from '../fixtures/test-fixtures';
 
-test('Complete SauceDemo checkout successfully', async ({
-    loggedIn,
-    inventoryPage,
-    cartPage,
-    checkoutPage,
-    overviewPage
-}) => {
+test.describe('SauceDemo Checkout Tests', () => {
 
-    // Step 1: Verify inventory page
-    await expect(inventoryPage.pageTitle).toHaveText('Products');
+    // Runs once before all tests in this group
+    test.beforeAll(async () => {
+        console.log('Starting Checkout Test Suite');
+    });
 
-    // Step 2: Verify product count
-    const productCount = await inventoryPage.getProductCount();
+    // Runs before every test
+    test.beforeEach(async () => {
+        console.log('Preparing checkout test');
+    });
 
-    expect(productCount).toBe(6);
+    // Runs after every test
+    test.afterEach(async ({}, testInfo) => {
+        console.log(`Test: ${testInfo.title}`);
+        console.log(`Status: ${testInfo.status}`);
+    });
 
-    // Step 3: Add product to cart
-    await inventoryPage.addProductToCart('Sauce Labs Backpack');
+    // Runs once after all tests in this group
+    test.afterAll(async () => {
+        console.log('Checkout Test Suite Completed');
+    });
 
-    // Step 4: Open cart
-    await inventoryPage.openCart();
+    test('Complete SauceDemo checkout successfully @smoke @ui', async ({
+        loggedIn,
+        inventoryPage,
+        cartPage,
+        checkoutPage,
+        overviewPage
+    }) => {
 
-    // Step 5: Verify cart
-    const cartCount = await cartPage.getCartItemCount();
+        // Verify inventory page
+        await expect(inventoryPage.pageTitle).toHaveText('Products');
 
-    //expect(cartCount).toBe(1);
+        // Verify product count
+        const productCount = await inventoryPage.getProductCount();
+        expect(productCount).toBe(6);
 
-    // Step 6: Click checkout
-    await cartPage.clickCheckout();
+        // Add product to cart
+        await inventoryPage.addProductToCart('Sauce Labs Backpack');
 
-    // Step 7: Enter customer information
-    await checkoutPage.enterCheckoutInformation(
-        'Arjun',
-        'Nath',
-        '670101'
-    );
+        // Open cart
+        await inventoryPage.openCart();
 
-    // Step 8: Verify order total
-    await expect(overviewPage.itemTotal).toHaveText('Item total: $29.99');
+        // Verify cart
+        const cartCount = await cartPage.getCartItemCount();
+        await expect(cartPage.cartItems).toHaveCount(1);
 
-    await expect(overviewPage.tax).toHaveText('Tax: $2.40');
+        // Click checkout
+        await cartPage.clickCheckout();
 
-    await expect(overviewPage.total).toHaveText('Total: $32.39');
+        // Enter customer information
+        await checkoutPage.enterCheckoutInformation(
+            'Arjun',
+            'Nath',
+            '670101'
+        );
 
-    // Step 9: Finish order
-    await overviewPage.finishOrder();
+        // Verify order total
+        await expect(overviewPage.itemTotal).toHaveText('Item total: $29.99');
+        await expect(overviewPage.tax).toHaveText('Tax: $2.40');
+        await expect(overviewPage.total).toHaveText('Total: $32.39');
 
-    // Step 10: Verify order confirmation
-    await expect(overviewPage.confirmationMessage).toHaveText('Thank you for your order!');
+        // Finish order
+        await overviewPage.finishOrder();
 
-});
+        // Verify order confirmation
+        await expect(overviewPage.confirmationMessage)
+            .toHaveText('Thank you for your order!');
 
+    });
 
-test('Checkout should show error when first name is missing', async ({
-    loggedIn,
-    inventoryPage,
-    cartPage,
-    checkoutPage
-}) => {
+    test('Checkout should show error when first name is missing @regression @ui', async ({
+        loggedIn,
+        inventoryPage,
+        cartPage,
+        checkoutPage
+    }) => {
 
-    // Add product
-    await inventoryPage.addProductToCart('Sauce Labs Backpack');
+        // Add product
+        await inventoryPage.addProductToCart('Sauce Labs Backpack');
 
-    // Open cart
-    await inventoryPage.openCart();
+        // Open cart
+        await inventoryPage.openCart();
 
-    // Go to checkout
-    await cartPage.clickCheckout();
+        // Go to checkout
+        await cartPage.clickCheckout();
 
-    // Enter incomplete information
-    await checkoutPage.enterCheckoutInformation(
-        '',
-        'Nath',
-        '670101'
-    );
+        // Enter incomplete information
+        await checkoutPage.enterCheckoutInformation(
+            '',
+            'Nath',
+            '670101'
+        );
 
-    // Verify validation message
-    await expect(checkoutPage.errorMessage).toContainText('First Name is required');
+        // Verify validation message
+        await expect(checkoutPage.errorMessage)
+            .toContainText('First Name is required');
+
+    });
 
 });

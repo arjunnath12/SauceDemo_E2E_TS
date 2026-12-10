@@ -1,39 +1,37 @@
 
 import { test, expect } from '@playwright/test';
-
 import { LoginPage } from '../pages/LoginPage';
-
 import { testUsers } from '../utils/testData';
 
-//import { test, expect } from '../fixtures/test-fixtures';
+test.describe('Negative Login Tests', () => {
 
+    // Runs before every test
+    test.beforeEach(async ({ page }) => {
+        const loginPage = new LoginPage(page);
+        await loginPage.goto();
+    });
 
-// test('Login should fail with invalid credentials', async ({loginPage}) => {
+    // Runs after every test
+    test.afterEach(async ({}, testInfo) => {
+        console.log(`Test: ${testInfo.title}`);
+        console.log(`Status: ${testInfo.status}`);
+    });
 
-//     // Open website
-//     await loginPage.goto();
+    // Negative login test
+    test('Invalid login using JSON test data @regression', async ({ page }) => {
 
-//     // Enter invalid credentials
-//     await loginPage.login('wrong_user','wrong_password');
+        const loginPage = new LoginPage(page);
 
-//     // Verify error message
-//     await expect(loginPage.errorMessage).toBeVisible();
+        await loginPage.login(
+            testUsers.invalidUser.username,
+            testUsers.invalidUser.password
+        );
 
-//     await expect(loginPage.errorMessage).toContainText('Username and password do not match');
+        await expect(loginPage.errorMessage).toBeVisible();
 
-// });
-test('Invalid login using JSON test data', async ({ page }) => {
+        await expect(loginPage.errorMessage)
+            .toContainText('Username and password do not match');
 
-    const loginPage = new LoginPage(page);
-
-    await loginPage.goto();
-
-    await loginPage.login(
-        testUsers.invalidUser.username,
-        testUsers.invalidUser.password
-    );
-
-    await expect(loginPage.errorMessage)
-        .toBeVisible();
+    });
 
 });
